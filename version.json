@@ -1,0 +1,17 @@
+{
+  "appName": "PhotoSorter (فراز الصور)",
+  "packageName": "com.photosorter.app",
+  "versionName": "2.1.0",
+  "versionCode": 3,
+  "releaseTitle": "PhotoSorter v2.1.0 — التحديث الداخلي المباشر",
+  "releaseNotes": "- إضافة التحديث الداخلي المباشر أونلاين من GitHub (زر في الهيدر + كارت في تبويب الملخص).\n- كل فحص الصور والفيديوهات لا يزال محليًا 100% — الإنترنت يُستخدم فقط لفحص وتنزيل التحديثات الموقّعة من GitHub.\n- تنزيل التحديث داخل التطبيق مع شريط تقدم والتحقق من سلامة الملف (SHA-256) قبل التثبيت.",
+  "htmlUrl": "https://github.com/prancw2015/photo-sorter/releases/tag/v2.1.0",
+  "assets": [
+    {
+      "name": "PhotoSorter-v2.1.0.apk",
+      "url": "https://github.com/prancw2015/photo-sorter/raw/releases/PhotoSorter-v2.1.0.apk",
+      "size": 91438,
+      "sha256": "883b9ae2abfc7adc19409ed979b81d16c87e25d1e7daf68cbfbfd3d88906f89f"
+    }
+  ]
+}

@@ -2192,6 +2192,53 @@ public class MainActivity extends Activity {
         final List<VideoItem> selV = getSelectedVideos();
         if (selP.isEmpty() && selV.isEmpty()) return;
 
+        // Safeguard: warn if the user selected ALL copies in any duplicate/similar group
+        final List<PhotoItem> bestToKeep = findFullySelectedGroupBestPhotos(selP);
+        if (!bestToKeep.isEmpty()) {
+            new AlertDialog.Builder(this)
+                    .setTitle("تنبيه حماية النسخة الأصلية")
+                    .setMessage("لقد حددت جميع النسخ داخل " + bestToKeep.size()
+                            + " مجموعة صور مكررة أو متشابهة.\nهل تريد الاحتفاظ تلقائياً بأفضل صورة في كل مجموعة ونقل النسخ الزائدة فقط إلى سلة المهملات؟")
+                    .setPositiveButton("الاحتفاظ بالأفضل والمتابعة", (d, w) -> {
+                        for (PhotoItem best : bestToKeep) {
+                            best.selected = false;
+                        }
+                        updateBottomBar();
+                        renderResultsScreen();
+                        proceedTrashSelected(getSelectedPhotos(), selV);
+                    })
+                    .setNeutralButton("نقل الكل", (d, w) -> proceedTrashSelected(selP, selV))
+                    .setNegativeButton("إلغاء", null)
+                    .show();
+            return;
+        }
+        proceedTrashSelected(selP, selV);
+    }
+
+    private List<PhotoItem> findFullySelectedGroupBestPhotos(List<PhotoItem> selP) {
+        Set<Long> selIds = new HashSet<>();
+        for (PhotoItem p : selP) selIds.add(p.id);
+        List<PhotoItem> keep = new ArrayList<>();
+        if (similarGroups == null) return keep;
+        for (SimilarGroup g : similarGroups) {
+            if (g == null || g.items == null || g.items.size() < 2 || g.best == null) continue;
+            boolean allSelected = true;
+            for (PhotoItem item : g.items) {
+                if (!selIds.contains(item.id)) {
+                    allSelected = false;
+                    break;
+                }
+            }
+            if (allSelected) {
+                keep.add(g.best);
+            }
+        }
+        return keep;
+    }
+
+    private void proceedTrashSelected(final List<PhotoItem> selP, final List<VideoItem> selV) {
+        if (selP.isEmpty() && selV.isEmpty()) return;
+
         List<Uri> uris = new ArrayList<>();
         for (PhotoItem p : selP) uris.add(p.uri);
         for (VideoItem v : selV) uris.add(v.uri);

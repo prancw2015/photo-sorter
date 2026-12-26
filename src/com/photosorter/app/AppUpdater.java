@@ -132,6 +132,9 @@ public final class AppUpdater {
             conn = (HttpURLConnection) url.openConnection();
             conn.setConnectTimeout(12000);
             conn.setReadTimeout(12000);
+            conn.setUseCaches(false);
+            conn.setRequestProperty("Cache-Control", "no-cache");
+            conn.setRequestProperty("Pragma", "no-cache");
             conn.setRequestProperty("User-Agent", "PhotoSorter/" + currentVer);
             if (conn.getResponseCode() < 200 || conn.getResponseCode() >= 300) return null;
             String body = readStream(conn.getInputStream());
@@ -166,6 +169,7 @@ public final class AppUpdater {
         HttpURLConnection conn = (HttpURLConnection) new URL(LATEST_RELEASE_API).openConnection();
         conn.setConnectTimeout(15000);
         conn.setReadTimeout(15000);
+        conn.setUseCaches(false);
         conn.setRequestProperty("Accept", "application/vnd.github+json");
         conn.setRequestProperty("User-Agent", "PhotoSorter/" + currentVer);
         try {

@@ -1,18 +1,18 @@
 {
   "appName": "PhotoSorter (فراز الصور)",
   "packageName": "com.photosorter.app",
-  "versionName": "2.1.1",
-  "versionCode": 4,
-  "releaseTitle": "PhotoSorter (فراز الصور) v2.1.1",
-  "releaseNotes": "- chore(release): bump version to v2.1.1 (#4)",
-  "htmlUrl": "https://github.com/prancw2015/photo-sorter/releases/tag/v2.1.1",
+  "versionName": "2.2.0",
+  "versionCode": 5,
+  "releaseTitle": "PhotoSorter (فراز الصور) v2.2.0",
+  "releaseNotes": "- feat: Always-Keep-Best-Shot safeguard before trashing duplicate/similar groups (v2.2.0) (#5)",
+  "htmlUrl": "https://github.com/prancw2015/photo-sorter/releases/tag/v2.2.0",
   "assets": [
     {
-      "name": "PhotoSorter-v2.1.1.apk",
-      "url": "https://github.com/prancw2015/photo-sorter/releases/download/v2.1.1/PhotoSorter-v2.1.1.apk",
-      "browser_download_url": "https://github.com/prancw2015/photo-sorter/releases/download/v2.1.1/PhotoSorter-v2.1.1.apk",
+      "name": "PhotoSorter-v2.2.0.apk",
+      "url": "https://github.com/prancw2015/photo-sorter/releases/download/v2.2.0/PhotoSorter-v2.2.0.apk",
+      "browser_download_url": "https://github.com/prancw2015/photo-sorter/releases/download/v2.2.0/PhotoSorter-v2.2.0.apk",
       "size": 91438,
-      "sha256": "4e1ea01ffbce6651df89d4f6340e045778fbdafe3a4eec25767d324b90f42772"
+      "sha256": "acda0cab21796a94ac4badbcb62a292538b956dd249684669005a21dd989027a"
     }
   ]
 }

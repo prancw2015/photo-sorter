@@ -155,6 +155,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        FirebaseHelper.init(this);
 
         mainHandler = new Handler(Looper.getMainLooper());
         bgExec = Executors.newSingleThreadExecutor();
